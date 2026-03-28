@@ -11,5 +11,9 @@
   "dependencies": {
     "@astrojs/node": "^9.4.6",
     "astro": "^5.14.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "eslint": "^9.39.4"
   }
 }
