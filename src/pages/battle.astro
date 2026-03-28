@@ -137,15 +137,15 @@
         <body>
           <div class="battle-container">
             <div class="battle-title neon-glow">GitHub Contribution Battle Arena</div>
-            <form class="battle-form">
-              <label for="user1">Player 1 GitHub Username</label>
-              <input id="user1" name="user1" type="text" class="float-in" required style="animation-delay:0.1s;" />
-              <label for="user2">Player 2 GitHub Username</label>
-              <input id="user2" name="user2" type="text" class="float-in" required style="animation-delay:0.3s;" />
-              <button type="submit" class="float-in" style="animation-delay:0.5s;">Battle!</button>
+            <form class="battle-form" id="battleForm" aria-label="GitHub Contribution Battle" autocomplete="off">
+              <label for="player1">Player 1 GitHub Username</label>
+              <input id="player1" name="player1" type="text" class="float-in" required style="animation-delay:0.1s;" tabindex="1" autocomplete="off" aria-required="true" aria-label="Player 1 GitHub Username" />
+              <label for="player2">Player 2 GitHub Username</label>
+              <input id="player2" name="player2" type="text" class="float-in" required style="animation-delay:0.3s;" tabindex="2" autocomplete="off" aria-required="true" aria-label="Player 2 GitHub Username" />
+              <button id="battleBtn" type="submit" class="float-in" style="animation-delay:0.5s;" tabindex="3" aria-label="Start Battle">Battle!</button>
             </form>
-            <div class="vs-badge vs-badge">VS</div>
-            <div class="results-area shimmer-card">
+            <div class="vs-badge vs-badge" aria-hidden="true">VS</div>
+            <div class="results-area shimmer-card" id="resultsArea">
               <div class="loading-animated">Loading battle results...</div>
               <!-- Results will appear here -->
             </div>

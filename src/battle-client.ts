@@ -51,7 +51,16 @@ function renderUserPanel(data: ContributionData): HTMLElement {
 
 function showError(msg: string) {
   const area = document.getElementById('resultsArea');
-  if (area) area.innerHTML = `<div style="color:#b00;font-weight:500;">${msg}</div>`;
+  if (area) {
+    area.innerHTML = `<div class="error-message shake">${msg}</div>`;
+    // Remove shake after animation so it can retrigger
+    const errorDiv = area.querySelector('.error-message');
+    if (errorDiv) {
+      errorDiv.addEventListener('animationend', () => {
+        errorDiv.classList.remove('shake');
+      }, { once: true });
+    }
+  }
 }
 
 function showLoading() {
@@ -102,8 +111,32 @@ export function setupBattlePage() {
     if (e) e.preventDefault();
     const user1 = player1.value.trim();
     const user2 = player2.value.trim();
-    if (!user1 || !user2) {
-      showError('Please enter both usernames.');
+    // Remove previous error states
+    player1.classList.remove('input-error');
+    player2.classList.remove('input-error');
+    let errorMsg = '';
+    if (!user1 && !user2) {
+      errorMsg = 'Please enter both usernames.';
+      player1.classList.add('input-error');
+      player2.classList.add('input-error');
+    } else if (!user1) {
+      errorMsg = 'Player 1 username is required.';
+      player1.classList.add('input-error');
+    } else if (!user2) {
+      errorMsg = 'Player 2 username is required.';
+      player2.classList.add('input-error');
+    } else if (!/^[a-zA-Z0-9-]{1,39}$/.test(user1)) {
+      errorMsg = 'Player 1 username is invalid.';
+      player1.classList.add('input-error');
+    } else if (!/^[a-zA-Z0-9-]{1,39}$/.test(user2)) {
+      errorMsg = 'Player 2 username is invalid.';
+      player2.classList.add('input-error');
+    }
+    if (errorMsg) {
+      showError(errorMsg);
+      // Focus first errored input
+      if (player1.classList.contains('input-error')) player1.focus();
+      else if (player2.classList.contains('input-error')) player2.focus();
       return;
     }
     showLoading();
@@ -114,17 +147,31 @@ export function setupBattlePage() {
       ]);
       showBattle(data1, data2);
     } catch (err: any) {
-      showError('Error: ' + (err.message || err));
+      // Try to parse API error for invalid username
+      if (err && err.message && err.message.includes('Invalid or missing username')) {
+        showError('One or both usernames are invalid.');
+      } else {
+        showError('Error: ' + (err.message || err));
+      }
     }
   }
 
   battleForm.addEventListener('submit', handleBattle);
+  // Accessibility: Enter triggers battle, Tab order is natural by DOM, focus first input on load
   player1.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') handleBattle(e);
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleBattle(e);
+    }
   });
   player2.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') handleBattle(e);
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleBattle(e);
+    }
   });
+  // Focus first input on load for keyboard users
+  player1.focus();
 }
 
 // Auto-init if on battle page

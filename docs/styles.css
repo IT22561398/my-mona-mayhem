@@ -1,3 +1,36 @@
+/* Neon error message style and shake animation */
+.error-message {
+    color: #ff3366;
+    font-family: var(--retro-font);
+    font-size: 1.1em;
+    text-align: center;
+    margin: 0.5em 0 0.7em 0;
+    text-shadow:
+        0 0 8px #ff3366,
+        0 0 16px #ff3366,
+        0 0 32px #8a2be2,
+        0 0 64px #ff00ff;
+    animation: neonPulse 1.5s infinite alternate, flicker 0.18s infinite;
+}
+
+.shake {
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(4px); }
+    30%, 50%, 70% { transform: translateX(-8px); }
+    40%, 60% { transform: translateX(8px); }
+    100% { transform: none; }
+}
+
+/* Input error state */
+.input-error {
+    border-color: #ff3366 !important;
+    box-shadow: 0 0 12px #ff3366 !important;
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 :root {
     --bg-dark: #0a0a1a;
@@ -227,4 +260,55 @@ footer { padding: 3rem 0; text-align: center; border-top: 1px solid var(--border
     .part-time { margin-top: 0.5rem; }
     .track-panel { text-align: center; }
     .track-highlights { justify-content: center; }
+    /* Battle page: stack inputs, reduce font, single column */
+    .battle-container {
+        max-width: 98vw;
+        padding: 1.2rem 0.5rem;
+        gap: 1.2rem;
+    }
+    .battle-title {
+        font-size: 1.2em;
+    }
+    .battle-form {
+        flex-direction: column;
+        gap: 0.7rem;
+    }
+    .battle-form input, .battle-form button {
+        font-size: 0.95rem;
+        padding: 0.6rem 0.7rem;
+    }
+    .vs-badge {
+        font-size: 1.2em;
+        margin: 1.2rem auto 1rem auto;
+    }
+    .results-area {
+        padding: 1rem 0.5rem;
+        font-size: 0.95em;
+    }
+}
+
+@media (max-width: 1024px) {
+    /* Battle comparison: switch to single column */
+    .results-area > div {
+        flex-direction: column !important;
+        gap: 1.2em !important;
+        align-items: stretch !important;
+    }
+    .results-area .vs-badge {
+        margin: 1em auto;
+    }
+}
+
+/* Focus states for accessibility */
+.battle-form input:focus, .battle-form button:focus {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 2px;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* Visibly highlight tabbed elements */
+.battle-form input:focus-visible, .battle-form button:focus-visible {
+    outline: 3px solid var(--neon-magenta);
+    outline-offset: 2px;
 }
