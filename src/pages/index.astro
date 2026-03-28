@@ -9,9 +9,20 @@
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Mona Mayhem</title>
+		<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="/docs/styles.css" />
+		<style>
+			body { background: #0a0a1a; }
+			.centered { text-align: center; margin-top: 10vh; }
+			.arcade-link { font-family: var(--retro-font); color: var(--neon-cyan); text-decoration: none; font-size: 1.1em; font-weight: 600; transition: text-shadow 0.2s; }
+			.arcade-link:hover { text-shadow: 0 0 8px var(--neon-cyan), 0 0 16px var(--neon-purple); color: var(--neon-purple); }
+		</style>
 	</head>
 	<body>
-		<h1>Mona Mayhem</h1>
-		<p>Welcome to Mona Mayhem! Time to build a GitHub Contribution Battle Arena.</p>
+		<div class="centered">
+			<h1 class="neon-glow" style="font-family: var(--retro-font); font-size: 2.5em;">Mona Mayhem</h1>
+			<p style="font-family: var(--retro-font); color: var(--neon-cyan); font-size: 1.1em;">Welcome to Mona Mayhem! Time to build a GitHub Contribution Battle Arena.</p>
+			<p><a href="/battle" class="arcade-link">Start a Battle</a></p>
+		</div>
 	</body>
 </html>
